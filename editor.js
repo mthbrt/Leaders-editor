@@ -6,6 +6,7 @@ const LANGS = {
     btnFlipColors:    'Inverser les couleurs',
     btnFlipPos:       'Inverser horizontalement le plateau',
     btnFlipPosV:      'Inverser verticalement le plateau',
+    btnPlay:          'Jouer',
     btnSettings:      'Paramètres',
     btnTogglePal2:    'Afficher/masquer les sauvegardes',
     btnTogglePalette: 'Afficher/masquer les personnages',
@@ -87,6 +88,7 @@ const LANGS = {
     btnFlipColors:    'Invert colors',
     btnFlipPos:       'Mirror board horizontally',
     btnFlipPosV:      'Mirror board vertically',
+    btnPlay:          'Play',
     btnSettings:      'Settings',
     btnTogglePal2:    'Show/hide saves',
     btnTogglePalette: 'Show/hide characters',
@@ -176,6 +178,7 @@ function _applyLang() {
     ['btn-flip-colors',    'btnFlipColors'],
     ['btn-flip-pos',       'btnFlipPos'],
     ['btn-flip-pos-v',     'btnFlipPosV'],
+    ['btn-play',           'btnPlay'],
     ['btn-settings',       'btnSettings'],
     ['btn-toggle-pal2',    'btnTogglePal2'],
     ['btn-toggle-palette', 'btnTogglePalette'],
@@ -497,10 +500,11 @@ function _syncLayoutModeClass() {
 // reset), shown only on mobile. Saves (LeftPal) has no mobile equivalent at all — desktop-only.
 function _enterMobileBottomBar() {
   const bar = document.getElementById('mobile-bottom-bar');
-  bar.appendChild(document.getElementById('btn-toggle-palette'));
+  bar.appendChild(document.getElementById('btn-reset-board'));
   bar.appendChild(document.getElementById('btn-undo'));
   bar.appendChild(document.getElementById('btn-redo'));
-  bar.appendChild(document.getElementById('btn-reset-board'));
+  bar.appendChild(document.getElementById('btn-toggle-palette'));
+  bar.appendChild(document.getElementById('btn-play'));
 }
 
 // Restores each button to its original toolbar position — the palette-popup trigger as the last
@@ -514,6 +518,7 @@ function _exitMobileBottomBar() {
   centerGroup.insertBefore(document.getElementById('btn-reset-board'), sep);
   centerGroup.insertBefore(document.getElementById('btn-undo'),        sep);
   centerGroup.insertBefore(document.getElementById('btn-redo'),        sep);
+  centerGroup.appendChild(document.getElementById('btn-play'));
   _closeMobilePalettePopup();
 }
 
@@ -1393,6 +1398,13 @@ function doCopy() {
   });
 }
 
+function doPlay() {
+  const fmt = t => `${(LABELS[t.cell] ?? t.cell).toLowerCase()}:${t.name}${t.frog ? 'f' : ''}`;
+  const white = S.tokens.filter(t => t.c === 'w').map(fmt).join(',');
+  const black = S.tokens.filter(t => t.c === 'b').map(fmt).join(',');
+  window.open(`https://paulrosselle.github.io/leaders-puzzle/#white=${white}&black=${black}`, '_blank', 'noopener');
+}
+
 // ── HTML LAYERS ───────────────────────────────────────────────────────────────
 // Toggles the small corner badge showing a transformed token's original character (pure CSS —
 // .frog-badge-on::after in style.css). Shared by the resting token (_syncTokenLayer) and the
@@ -1698,7 +1710,7 @@ function init() {
         saveH(); render();
       }
       // Conditionner le raccourci 'T' à showUnofficial
-      if (showUnofficial && e.key === 't' || e.key === 'T') {
+      if (showUnofficial && (e.key === 't' || e.key === 'T')) {
         const hoverCell = cellAt(mousePos.x, mousePos.y);
         if (hoverCell) {
           S.traps = S.traps.includes(hoverCell.id)
@@ -1727,6 +1739,7 @@ function init() {
   document.getElementById('btn-flip-colors'   ).addEventListener('click', doFlipColors);
   document.getElementById('btn-flip-pos'      ).addEventListener('click', doFlipPositions);
   document.getElementById('btn-flip-pos-v'    ).addEventListener('click', doFlipPositionsV);
+  document.getElementById('btn-play'          ).addEventListener('click', doPlay);
   // Same button, two meanings — a collapsible desktop sidebar vs. a mobile popup trigger (the
   // button itself is reparented between the toolbar and the mobile bottom bar, see
   // _enterMobileBottomBar/_exitMobileBottomBar).
