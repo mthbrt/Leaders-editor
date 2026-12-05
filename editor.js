@@ -219,7 +219,7 @@ const CR    = 0.79;
 const H_MAX = 60;
 const BOARD_COLS = (2 * R + 1) * 1.5 + 0.5;
 const BOARD_ROWS = (2 * R + 1.5) * SQ3;
-const ALL_NAMES = Array.from({ length: 29 }, (_, i) => String(i + 1));
+const ALL_NAMES = Array.from({ length: 30 }, (_, i) => String(i + 1));
 
 // ── PLATEAU ───────────────────────────────────────────────────────────────────
 const CELLS = (() => {
@@ -329,7 +329,7 @@ function dec(raw) {
 const mkState = () => ({
   tokens: [{ id: 0, cell: 21, name: '1', c: 'b' }, { id: 1, cell: 15, name: '2', c: 'w' }],
   palette: {
-    lancement: Array.from({ length: 17 }, (_, i) => String(i + 3)),
+    lancement: [...Array.from({ length: 17 }, (_, i) => String(i + 3)), '30'],
     vermillon: Array.from({ length: 5  }, (_, i) => String(i + 20)),
     unofficial: Array.from({ length: 4  }, (_, i) => String(i + 26)),
     leaders: ['1', '2', '25'],
@@ -345,7 +345,7 @@ let S = mkState();
 function _palGroupOf(name) {
   const n = +name;
   if (n === 1 || n === 2 || n === 25) return 'leaders';
-  if (n >= 3  && n <= 19) return 'lancement';
+  if ((n >= 3 && n <= 19) || n === 30) return 'lancement';
   if (n >= 20 && n <= 24) return 'vermillon';
   if (n >= 26 && n <= 29) return 'unofficial';
   return 'other';

@@ -7,7 +7,7 @@ const RightPal = (() => {
   const MAX_COLS = 5;
 
   const GROUPS = [
-    { key: 'lancement', labelKey: null,          names: Array.from({ length: 17 }, (_, i) => String(i + 3)) },
+    { key: 'lancement', labelKey: null,          names: ['3', '4', '30', ...Array.from({ length: 15 }, (_, i) => String(i + 5))] },
     { key: 'vermillon', labelKey: 'secVermillon', names: Array.from({ length: 5  }, (_, i) => String(i + 20)) },
     { key: 'unofficial', labelKey: 'secUnofficial', names: Array.from({ length: 4  }, (_, i) => String(i + 26)) },
     { key: 'leaders',   labelKey: 'secLeaders',   names: ['1', '2', '25'] },

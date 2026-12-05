@@ -40,6 +40,7 @@ const TOKEN_DATA_EN = {
   '23': { name: 'Sniper',    type: 'b', ability: 'At the start of your turn, captures the opposing Leader, even without any other allied participant, if they are at a distance of three spaces or more in a straight line, even if not visible.' },
   '24': { name: 'Tactician', type: 'a', ability: 'If an ally is adjacent to the opposing Leader: move one non-Leader ally by one space, that ally can no longer use its active ability this turn.' },
   '25': { name: 'Leader Emperor', type: 'd', ability: '' },
+  '30': { name: 'Elite Archer', type: 'b', ability: 'Helps capture the opponent’s Leader from two spaces in a straight line, even if not visible.' },
 };
 
 const TOKEN_DATA_FR = {
@@ -68,6 +69,7 @@ const TOKEN_DATA_FR = {
   '23': { name: 'Sniper',           type: 'b', ability: 'Au début de votre tour, Capture le Leader adverse, même sans autre allié participant, s’il est à une distance de trois cases ou plus en ligne droite, même s’il n’est pas visible.' },
   '24': { name: 'Tacticienne',      type: 'a', ability: 'Si un allié est adjacent au Leader adverse: déplace d’une case un allié non-Leader, qui ne peut plus utiliser sa capacité active ce tour-ci.' },
   '25': { name: 'Leader Empereur', type: 'd', ability: '' },
+  '30': { name: 'Archère d’élite', type: 'b', ability: 'Participe à la Capture du Leader adverse aussi à une distance de deux cases en ligne droite, même s’il n’est pas visible.' },
 };
 
 function _getTokenData(name) {
