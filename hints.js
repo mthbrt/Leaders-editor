@@ -43,7 +43,7 @@ function _isStandardCaptured(leader) {
     t.c !== leader.c && !CAPTURE_EXCLUDED.has(t.name) && !_isFrog(t) && t.name !== '4' && neighborIds.has(t.cell)
   ).length;
   const archerRange = _cellsAtLineDistance(leader.cell, 2, 2);
-  threats += S.tokens.filter(t => t.c !== leader.c && t.name === '4' && !_isFrog(t) && archerRange.has(t.cell)).length;
+  threats += S.tokens.filter(t => t.c !== leader.c && (t.name === '4' || t.name === '30') && !_isFrog(t) && archerRange.has(t.cell)).length;
   return threats >= 2;
 }
 
