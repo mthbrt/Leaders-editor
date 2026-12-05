@@ -11,6 +11,8 @@ const LeftPal = (() => {
   // sections = [{ id, name, open, configs: [{ id, name, state, timestamp }] }]
   let sections = [];
 
+  let _activeConfigId = null; // dernière save chargée, gardée "hover"
+  
   const STORAGE_KEY = 'leaders-pal2-sections';
 
   // ── Utilitaires ───────────────────────────────────────────────────────────
@@ -84,6 +86,8 @@ const LeftPal = (() => {
         (S.palette[key] || S.palette.other).push(n);
       }
     }
+    _activeConfigId = cfg.id;
+    _renderList();
     saveH?.();
     if (typeof Arrows !== 'undefined') Arrows.resetState?.();
     render?.();
@@ -739,6 +743,7 @@ const LeftPal = (() => {
         const row = document.createElement('div');
         row.className  = 'pal2-row';
         row.dataset.id = cfg.id;
+        row.classList.toggle('active', cfg.id === _activeConfigId);
         row.innerHTML  = `
           <div class="pal2-row-main" tabindex="0" role="button">
             <span class="pal2-row-name">${_esc(cfg.name)}</span>

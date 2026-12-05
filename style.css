@@ -1365,10 +1365,12 @@ body.layout-mobile .help-row  { padding: 8px 10px; min-height: 30px; }
   border-left: 1px solid var(--border);
   pointer-events: none;
 }
-.pal2-row:hover .pal2-row-main {
+.pal2-row:hover .pal2-row-main,
+.pal2-row.active .pal2-row-main {
   background: var(--bg-2);
 }
-.pal2-row:hover .pal2-row-name {
+.pal2-row:hover .pal2-row-name,
+.pal2-row.active .pal2-row-name {
   color: var(--text-1);
 }
 
